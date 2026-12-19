@@ -4,7 +4,7 @@
  */
 (() => {
   "use strict";
-  const cfg = window.CONFIG || {};
+  const cfg = typeof CONFIG !== "undefined" ? CONFIG : (window.CONFIG || {});
   const root = document.documentElement;
   const $ = (s) => document.querySelector(s);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
