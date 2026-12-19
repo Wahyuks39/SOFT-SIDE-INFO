@@ -33,3 +33,77 @@ h1,h2,strong{font-family:"Manrope",sans-serif}h1{margin:0;font-size:clamp(1.75re
 /* RESPONSIVE MOBILE */
 @media(max-width:620px){.cover-wrap{min-height:245px}.cover-caption{top:22px;font-size:.54rem}.profile-area{padding-bottom:40px}.identity{margin-top:15px}.intro-copy{max-width:330px;font-size:.82rem}.connect-section{width:min(100% - 32px,460px);padding-top:18px}.link-grid{grid-template-columns:1fr;gap:10px}.link-card{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* INTERACTIVE CARD EFFECT */
+.link-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cahaya biru */
+.link-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(115, 195, 255, .19),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+/* Hover komputer */
+@media (hover: hover) {
+  .link-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: rgba(155, 215, 255, .65);
+    box-shadow:
+      0 12px 35px rgba(0, 0, 0, .25),
+      0 0 22px rgba(100, 185, 255, .15);
+  }
+
+  .link-card:hover::before {
+    opacity: 1;
+  }
+
+  .link-card:hover .card-icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+
+  .link-card:hover .card-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Efek sentuhan HP */
+.link-card:active {
+  transform: scale(.96);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(100, 185, 255, .2);
+}
+
+.link-card:active::before {
+  opacity: 1;
+}
+
+.card-icon,
+.card-arrow {
+  transition: transform .3s ease, color .3s ease;
+}
+
+/* Aksesibilitas */
+@media (prefers-reduced-motion: reduce) {
+  .link-card,
+  .card-icon,
+  .card-arrow {
+    transition: none !important;
+  }
+}
