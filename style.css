@@ -1,0 +1,35 @@
+/* GLOBAL: warna, font, dan fondasi halaman */
+:root{--bg:#0b1b2b;--text:#f4f9ff;--muted:#a9c1d7;--accent:#9bd7ff;--cover-height:340px;--avatar-size:112px;--avatar-overlap:58px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;color:var(--text);background:radial-gradient(ellipse at 50% 0%,rgba(75,145,194,.18),transparent 42rem),var(--bg);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}main{position:relative;isolation:isolate}
+.ambient{position:fixed;z-index:-1;width:24rem;height:24rem;border-radius:50%;filter:blur(90px);opacity:.12;pointer-events:none}.ambient-one{top:35%;left:-14rem;background:#4e9bd0}.ambient-two{top:70%;right:-16rem;background:#8acfff}
+
+/* COVER: tinggi cover diatur dari config.js; cover menjadi layer parallax */
+.cover-wrap{height:var(--cover-height);min-height:245px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#183b5a,#5b91b8 55%,#a5cfe8)}
+.cover-image{position:absolute;inset:-9% 0; background-image:url("assets/cover.jpg");background-size:cover;background-position:center 48%;transform:translate3d(0,0,0) scale(1.08);will-change:transform}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,38,.12),rgba(7,22,38,.15) 48%,#0b1b2b 100%),linear-gradient(90deg,rgba(9,27,45,.18),transparent 55%)}
+.cover-caption{position:absolute;top:28px;left:50%;transform:translateX(-50%);color:#ffffffc7;font-size:.62rem;letter-spacing:.28em;white-space:nowrap}
+.cover-orb{position:absolute;border:1px solid #ffffff38;border-radius:50%;pointer-events:none}.orb-one{width:190px;height:190px;top:14%;left:-55px}.orb-two{width:270px;height:270px;top:2%;right:-100px}
+
+/* PROFILE: avatar overlap diatur oleh avatarOverlap */
+.profile-area{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--avatar-overlap)*-1);padding:0 22px 48px;text-align:center}
+.avatar-shell{width:var(--avatar-size);height:var(--avatar-size);position:relative;z-index:2;flex:none;border:4px solid #10283f;border-radius:50%;padding:3px;background:linear-gradient(145deg,#d8f1ff,#75b9e9);box-shadow:0 12px 35px #0005,0 0 28px #89d0ff26;animation:avatarFloat 5s ease-in-out infinite}
+.avatar{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:#24445f}.online-dot{position:absolute;right:5px;bottom:7px;width:15px;height:15px;border:3px solid #10283f;border-radius:50%;background:#8fe4c0}
+.identity{max-width:620px;margin-top:18px}.eyebrow{margin:0 0 9px;color:var(--accent);font-size:.62rem;font-weight:700;letter-spacing:.25em}
+h1,h2,strong{font-family:"Manrope",sans-serif}h1{margin:0;font-size:clamp(1.75rem,6vw,2.8rem);font-weight:800;letter-spacing:-.055em}.tagline{margin:8px 0 0;color:#b9d1e5;font-size:.92rem}
+.tiny-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 12px;color:var(--accent)}.tiny-divider span{width:35px;height:1px;background:linear-gradient(90deg,transparent,#9bd7ffa6)}.tiny-divider span:last-child{transform:rotate(180deg)}.tiny-divider i{font-size:.72rem;font-style:normal}.intro-copy{max-width:440px;margin:0 auto;color:var(--muted);font-size:.88rem;line-height:1.7}
+
+/* JOIN SECTION: kartu tautan */
+.connect-section{width:min(100% - 40px,760px);margin:0 auto;padding:24px 0 90px}.section-heading{margin-bottom:25px;text-align:center}.section-heading h2{margin:0;font-size:clamp(1.55rem,5vw,2.1rem);letter-spacing:-.05em}.section-heading h2 span{color:var(--accent)}.section-heading>p:last-child{max-width:470px;margin:10px auto 0;color:var(--muted);font-size:.88rem;line-height:1.65}
+.link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.link-card{min-width:0;display:flex;align-items:center;gap:13px;padding:18px 16px;border:1px solid #bee0ff29;border-radius:18px;background:linear-gradient(135deg,#2b4e6a9e,#132b41ad);box-shadow:0 12px 30px #0002,inset 0 1px #ffffff0a;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .28s ease,border-color .28s ease,background .28s ease,box-shadow .28s ease}
+.link-card:hover,.link-card:focus-visible{transform:translateY(-4px);border-color:#9bd7ff7a;background:linear-gradient(135deg,#366487b8,#17354fcc);box-shadow:0 17px 34px #0003,0 0 24px #73bef014;outline:none}
+.card-icon{width:42px;height:42px;display:grid;flex:0 0 42px;place-items:center;border:1px solid #addcff33;border-radius:14px;color:var(--accent);background:#97d3ff1a;font-size:1.35rem}.card-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}.card-copy strong{overflow:hidden;font-size:.84rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.card-copy small{color:var(--muted);font-size:.72rem;line-height:1.4}.card-arrow{color:var(--accent);font-size:1.1rem;transition:transform .25s}.link-card:hover .card-arrow{transform:translate(3px,-3px)}.link-card.is-unavailable{opacity:.62;cursor:not-allowed}.link-card.is-unavailable:hover{transform:none}.link-note{min-height:18px;margin:14px 0 0;color:var(--accent);font-size:.76rem;text-align:center}
+
+/* FOOTER */
+.footer{padding:30px 20px 34px;border-top:1px solid #bee0ff1a;background:#05111d59;text-align:center}.footer-mark{margin-bottom:10px;color:#d9efff;font-family:"Manrope",sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.08em}.footer-mark span{margin-left:3px;color:var(--accent);font-size:.75rem}.footer>strong{font-size:.78rem;letter-spacing:.13em}.footer p{margin:8px 0 14px;color:var(--muted);font-size:.76rem}.footer small{color:#7894aa;font-size:.66rem}
+
+/* REVEAL: elemen muncul ketika masuk viewport */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}@keyframes avatarFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+/* RESPONSIVE MOBILE */
+@media(max-width:620px){.cover-wrap{min-height:245px}.cover-caption{top:22px;font-size:.54rem}.profile-area{padding-bottom:40px}.identity{margin-top:15px}.intro-copy{max-width:330px;font-size:.82rem}.connect-section{width:min(100% - 32px,460px);padding-top:18px}.link-grid{grid-template-columns:1fr;gap:10px}.link-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
