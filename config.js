@@ -8,7 +8,7 @@ window.CONFIG = {
   subtitle: "A little space to connect.",
   description: "Tempat kecil untuk terhubung, berbagi cerita, dan menemukan teman baru.",
 
-  profile: "assets/profile.jpg",
+  profile: "assets/profile.png",
   cover: "assets/cover.jpg",
   favicon: "assets/favicon.png",
 
