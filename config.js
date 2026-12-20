@@ -33,7 +33,7 @@ window.CONFIG = {
     group1: "https://chat.whatsapp.com/HOxTZzqGC9fBlp9WiJLktN?s=cl&p=a&iam=2",
     group2: "",
     community: "https://chat.whatsapp.com/EtS8SeHdUHCC7zJFIHnIWk",
-    channel: "https://whatsapp.com/channel/0029Vb9bE3a9cDDYm9lOfx3f",
+    channel: "https://whatsapp.com/channel/0029Vb9KyeJEFeXiD3HyrV0u",
     tiktok: "https://www.tiktok.com/@yoshimoto2299?_r=1&_t=ZS-9CLX4RBZkBQ",
     owner: "62882008855215"
   }
